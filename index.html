@@ -1,0 +1,591 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Prime Properties | Luxury Real Estate</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .property-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+        }
+        .hero-section {
+            background: linear-gradient(135deg, rgba(0,0,0,0.7) 0%, rgba(0,0,0,0.3) 100%), 
+                        url('https://placehold.co/1920x1080') center/cover no-repeat;
+        }
+        .feature-pill {
+            transition: all 0.3s ease;
+        }
+        .feature-pill:hover {
+            background-color: #4f46e5;
+            color: white;
+        }
+        #propertyDetailsModal {
+            transition: opacity 0.3s ease-in-out;
+        }
+        .filter-section {
+            transition: all 0.3s ease;
+        }
+        .active-filter {
+            background-color: #4f46e5 !important;
+            color: white !important;
+        }
+    </style>
+</head>
+<body class="font-sans bg-gray-50">
+    <!-- Navigation -->
+    <nav class="bg-white shadow-lg">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-16">
+                <div class="flex items-center">
+                    <div class="flex-shrink-0 flex items-center">
+                        <i class="fas fa-home text-indigo-600 text-2xl mr-2"></i>
+                        <span class="text-xl font-bold text-gray-800">Prime Properties</span>
+                    </div>
+                    <div class="hidden sm:ml-6 sm:flex sm:space-x-8">
+                        <a href="#" class="border-indigo-500 text-gray-900 inline-flex items-center px-1 pt-1 border-b-2 text-sm font-medium">
+                            Home
+                        </a>
+                        <a href="#" class="border-transparent text-gray-500 hover:border-gray-300 hover:text-gray-700 inline-flex items-center px-1 pt-1 border-b-2 text-sm font-medium">
+                            Listings
+                        </a>
+                        <a href="#" class="border-transparent text-gray-500 hover:border-gray-300 hover:text-gray-700 inline-flex items-center px-1 pt-1 border-b-2 text-sm font-medium">
+                            Agents
+                        </a>
+                        <a href="#" class="border-transparent text-gray-500 hover:border-gray-300 hover:text-gray-700 inline-flex items-center px-1 pt-1 border-b-2 text-sm font-medium">
+                            About
+                        </a>
+                        <a href="#" class="border-transparent text-gray-500 hover:border-gray-300 hover:text-gray-700 inline-flex items-center px-1 pt-1 border-b-2 text-sm font-medium">
+                            Contact
+                        </a>
+                    </div>
+                </div>
+                <div class="hidden sm:ml-6 sm:flex sm:items-center">
+                    <button class="bg-indigo-600 px-4 py-2 rounded-md text-white text-sm font-medium hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500">
+                        List Your Property
+                    </button>
+                </div>
+                <div class="-mr-2 flex items-center sm:hidden">
+                    <button class="inline-flex items-center justify-center p-2 rounded-md text-gray-400 hover:text-gray-500 hover:bg-gray-100 focus:outline-none focus:ring-2 focus:ring-inset focus:ring-indigo-500">
+                        <i class="fas fa-bars"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <div class="hero-section relative h-96 flex items-center justify-center text-white">
+        <div class="absolute inset-0 bg-black opacity-30"></div>
+        <div class="relative z-10 text-center px-4">
+            <h1 class="text-4xl font-bold mb-4">Find Your Dream Home Today</h1>
+            <p class="text-xl mb-8">Discover premium properties tailored to your lifestyle</p>
+            
+            <div class="bg-white rounded-lg shadow-lg p-4 max-w-4xl mx-auto">
+                <div class="flex flex-col md:flex-row gap-4">
+                    <div class="flex-1">
+                        <select class="w-full px-4 py-2 rounded-md text-black border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500">
+                            <option>Property Type</option>
+                            <option>Apartment</option>
+                            <option>House</option>
+                            <option>Villa</option>
+                            <option>Condo</option>
+                        </select>
+                    </div>
+                    <div class="flex-1">
+                        <select class="w-full px-4 py-2 rounded-md text-black border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500">
+                            <option>Location</option>
+                            <option>New York</option>
+                            <option>Los Angeles</option>
+                            <option>Chicago</option>
+                            <option>Miami</option>
+                        </select>
+                    </div>
+                    <div class="flex-1 text-dark">
+                        <select class="w-full px-4 py-2 rounded-md text-black border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500">
+                            <option>Price Range</option>
+                            <option>$100,000 - $300,000</option>
+                            <option>$300,000 - $600,000</option>
+                            <option>$600,000 - $1,000,000</option>
+                            <option>$1,000,000+</option>
+                        </select>
+                    </div>
+                    <button class="bg-indigo-600 px-6 py-2 rounded-md text-White font-medium hover:bg-indigo-700 transition-colors">
+                        Search
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Featured Properties -->
+    <section class="py-12 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl font-extrabold text-gray-900 sm:text-4xl">Featured Properties</h2>
+                <p class="mt-3 max-w-2xl mx-auto text-xl text-gray-500 sm:mt-4">
+                    Carefully curated selection of premium homes
+                </p>
+            </div>
+            
+            <!-- Property Filters -->
+            <div class="flex flex-wrap justify-center mb-8 gap-2">
+                <button class="filter-btn active-filter px-4 py-2 rounded-full bg-gray-200 text-gray-700 hover:bg-indigo-600 hover:text-white">All</button>
+                <button class="filter-btn px-4 py-2 rounded-full bg-gray-200 text-gray-700 hover:bg-indigo-600 hover:text-white">For Sale</button>
+                <button class="filter-btn px-4 py-2 rounded-full bg-gray-200 text-gray-700 hover:bg-indigo-600 hover:text-white">For Rent</button>
+                <button class="filter-btn px-4 py-2 rounded-full bg-gray-200 text-gray-700 hover:bg-indigo-600 hover:text-white">Luxury</button>
+                <button class="filter-btn px-4 py-2 rounded-full bg-gray-200 text-gray-700 hover:bg-indigo-600 hover:text-white">New</button>
+            </div>
+            
+            <!-- Properties Grid -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Property 1 -->
+                <div class="property-card bg-white rounded-lg overflow-hidden shadow-md transition-transform duration-300">
+                    <div class="relative">
+                        <img src="https://placehold.co/800x600" alt="Modern luxury penthouse with floor-to-ceiling windows overlooking city skyline" class="w-full h-64 object-cover">
+                        <div class="absolute top-4 right-4 bg-indigo-600 text-white px-3 py-1 rounded-full text-sm font-medium">
+                            For Sale
+                        </div>
+                        <div class="absolute bottom-4 left-4 bg-white text-indigo-600 px-3 py-1 rounded-full text-sm font-medium">
+                            $1,250,000
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-semibold text-gray-800">Luxury Penthouse</h3>
+                        <p class="text-gray-600 mt-1"><i class="fas fa-map-marker-alt text-indigo-500 mr-1"></i> 123 Skyline Blvd, New York</p>
+                        
+                        <div class="flex mt-4 text-gray-700 gap-2">
+                            <span class="flex items-center mr-4"><i class="fas fa-bed text-indigo-500 mr-1"></i> 4 Beds</span>
+                            <span class="flex items-center"><i class="fas fa-bath text-indigo-500 mr-1"></i> 3 Baths</span>
+                            <span class="flex items-center ml-auto"><i class="fas fa-ruler-combined text-indigo-500 mr-1"></i> 2,800 sqft</span>
+                        </div>
+                        
+                        <div class="mt-4 flex flex-wrap gap-2">
+                            <span class="feature-pill px-3 py-1 bg-gray-100 text-gray-800 rounded-full text-xs">Balcony</span>
+                            <span class="feature-pill px-3 py-1 bg-gray-100 text-gray-800 rounded-full text-xs">Pool</span>
+                            <span class="feature-pill px-3 py-1 bg-gray-100 text-gray-800 rounded-full text-xs">Gym</span>
+                        </div>
+                        
+                        <button class="view-details-btn mt-6 w-full bg-indigo-600 text-white py-2 rounded-md hover:bg-indigo-700 transition-colors">
+                            View Details
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Property 2 -->
+                <div class="property-card bg-white rounded-lg overflow-hidden shadow-md transition-transform duration-300">
+                    <div class="relative">
+                        <img src="https://placehold.co/800x600" alt="Contemporary beachfront villa with infinity pool and panoramic ocean views" class="w-full h-64 object-cover">
+                        <div class="absolute top-4 right-4 bg-green-600 text-white px-3 py-1 rounded-full text-sm font-medium">
+                            For Rent
+                        </div>
+                        <div class="absolute bottom-4 left-4 bg-white text-indigo-600 px-3 py-1 rounded-full text-sm font-medium">
+                            $8,500/mo
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-semibold text-gray-800">Oceanfront Villa</h3>
+                        <p class="text-gray-600 mt-1"><i class="fas fa-map-marker-alt text-indigo-500 mr-1"></i> 456 Coastal Dr, Miami</p>
+                        
+                        <div class="flex mt-4 text-gray-700 gap-2">
+                            <span class="flex items-center mr-4"><i class="fas fa-bed text-indigo-500 mr-1"></i> 5 Beds</span>
+                            <span class="flex items-center"><i class="fas fa-bath text-indigo-500 mr-1"></i> 4.5 Baths</span>
+                            <span class="flex items-center ml-auto"><i class="fas fa-ruler-combined text-indigo-500 mr-1"></i> 3,500 sqft</span>
+                        </div>
+                        
+                        <div class="mt-4 flex flex-wrap gap-2">
+                            <span class="feature-pill px-3 py-1 bg-gray-100 text-gray-800 rounded-full text-xs">Beach Access</span>
+                            <span class="feature-pill px-3 py-1 bg-gray-100 text-gray-800 rounded-full text-xs">Pool</span>
+                            <span class="feature-pill px-3 py-1 bg-gray-100 text-gray-800 rounded-full text-xs">Private Dock</span>
+                        </div>
+                        
+                        <button class="view-details-btn mt-6 w-full bg-indigo-600 text-white py-2 rounded-md hover:bg-indigo-700 transition-colors">
+                            View Details
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Property 3 -->
+                <div class="property-card bg-white rounded-lg overflow-hidden shadow-md transition-transform duration-300">
+                    <div class="relative">
+                        <img src="https://placehold.co/800x600" alt="Charming historic townhouse with exposed brick and modern renovations" class="w-full h-64 object-cover">
+                        <div class="absolute top-4 right-4 bg-indigo-600 text-white px-3 py-1 rounded-full text-sm font-medium">
+                            For Sale
+                        </div>
+                        <div class="absolute bottom-4 left-4 bg-white text-indigo-600 px-3 py-1 rounded-full text-sm font-medium">
+                            $875,000
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-semibold text-gray-800">Historic Townhouse</h3>
+                        <p class="text-gray-600 mt-1"><i class="fas fa-map-marker-alt text-indigo-500 mr-1"></i> 789 Heritage Ln, Boston</p>
+                        
+                        <div class="flex mt-4 text-gray-700 gap-2">
+                            <span class="flex items-center mr-4"><i class="fas fa-bed text-indigo-500 mr-1"></i> 3 Beds</span>
+                            <span class="flex items-center"><i class="fas fa-bath text-indigo-500 mr-1"></i> 2.5 Baths</span>
+                            <span class="flex items-center ml-auto"><i class="fas fa-ruler-combined text-indigo-500 mr-1"></i> 2,200 sqft</span>
+                        </div>
+                        
+                        <div class="mt-4 flex flex-wrap gap-2">
+                            <span class="feature-pill px-3 py-1 bg-gray-100 text-gray-800 rounded-full text-xs">Fireplace</span>
+                            <span class="feature-pill px-3 py-1 bg-gray-100 text-gray-800 rounded-full text-xs">Garden</span>
+                            <span class="feature-pill px-3 py-1 bg-gray-100 text-gray-800 rounded-full text-xs">Parking</span>
+                        </div>
+                        
+                        <button class="view-details-btn mt-6 w-full bg-indigo-600 text-white py-2 rounded-md hover:bg-indigo-700 transition-colors">
+                            View Details
+                        </button>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="text-center mt-12">
+                <button class="bg-white border-2 border-indigo-600 text-indigo-600 px-6 py-3 rounded-md font-medium hover:bg-indigo-50 transition-colors">
+                    View All Properties
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Why Choose Us -->
+    <section class="py-12 bg-gray-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl font-extrabold text-gray-900 sm:text-4xl">Why Choose Prime Properties</h2>
+                <p class="mt-3 max-w-2xl mx-auto text-xl text-gray-500 sm:mt-4">
+                    We go above and beyond to find your perfect home
+                </p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="bg-white p-6 rounded-lg shadow-md text-center">
+                    <div class="mx-auto h-16 w-16 bg-indigo-100 rounded-full flex items-center justify-center mb-4">
+                        <i class="fas fa-shield-alt text-indigo-600 text-2xl"></i>
+                    </div>
+                    <h3 class="text-lg font-medium text-gray-900 mb-2">Trusted Transactions</h3>
+                    <p class="text-gray-600">
+                        Our strict verification process ensures secure and transparent real estate transactions.
+                    </p>
+                </div>
+                
+                <div class="bg-white p-6 rounded-lg shadow-md text-center">
+                    <div class="mx-auto h-16 w-16 bg-indigo-100 rounded-full flex items-center justify-center mb-4">
+                        <i class="fas fa-search-dollar text-indigo-600 text-2xl"></i>
+                    </div>
+                    <h3 class="text-lg font-medium text-gray-900 mb-2">Expert Valuation</h3>
+                    <p class="text-gray-600">
+                        Get accurate property valuations with our AI-powered market analysis system.
+                    </p>
+                </div>
+                
+                <div class="bg-white p-6 rounded-lg shadow-md text-center">
+                    <div class="mx-auto h-16 w-16 bg-indigo-100 rounded-full flex items-center justify-center mb-4">
+                        <i class="fas fa-handshake text-indigo-600 text-2xl"></i>
+                    </div>
+                    <h3 class="text-lg font-medium text-gray-900 mb-2">Personalized Service</h3>
+                    <p class="text-gray-600">
+                        Dedicated agents provide tailored solutions for your unique real estate needs.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section class="py-12 bg-indigo-700 text-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl font-extrabold sm:text-4xl">What Our Clients Say</h2>
+                <p class="mt-3 max-w-2xl mx-auto text-xl text-indigo-200 sm:mt-4">
+                    Trusted by thousands of satisfied homeowners
+                </p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <div class="bg-indigo-800 p-6 rounded-lg">
+                    <div class="flex items-center mb-4">
+                        <img src="https://placehold.co/80x80" alt="Portrait of satisfied young professional female client" class="w-12 h-12 rounded-full mr-4 object-cover">
+                        <div>
+                            <h4 class="font-medium">Sarah Johnson</h4>
+                            <p class="text-indigo-300 text-sm">Homeowner, New York</p>
+                        </div>
+                    </div>
+                    <div class="flex mb-2">
+                        <i class="fas fa-star text-yellow-400"></i>
+                        <i class="fas fa-star text-yellow-400"></i>
+                        <i class="fas fa-star text-yellow-400"></i>
+                        <i class="fas fa-star text-yellow-400"></i>
+                        <i class="fas fa-star text-yellow-400"></i>
+                    </div>
+                    <p class="text-indigo-100">
+                        "Prime Properties made the entire home buying process seamless. Their attention to detail and market knowledge helped us find our dream home at the right price."
+                    </p>
+                </div>
+                
+                <div class="bg-indigo-800 p-6 rounded-lg">
+                    <div class="flex items-center mb-4">
+                        <img src="https://placehold.co/80x80" alt="Portrait of happy middle-aged male investor" class="w-12 h-12 rounded-full mr-4 object-cover">
+                        <div>
+                            <h4 class="font-medium">Michael Chen</h4>
+                            <p class="text-indigo-300 text-sm">Real Estate Investor, Miami</p>
+                        </div>
+                    </div>
+                    <div class="flex mb-2">
+                        <i class="fas fa-star text-yellow-400"></i>
+                        <i class="fas fa-star text-yellow-400"></i>
+                        <i class="fas fa-star text-yellow-400"></i>
+                        <i class="fas fa-star text-yellow-400"></i>
+                        <i class="fas fa-star text-yellow-400"></i>
+                    </div>
+                    <p class="text-indigo-100">
+                        "As an investor, I rely on Prime Properties for identifying high-value opportunities. Their analytics and local expertise give me a competitive edge."
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Property Details Modal -->
+    <div id="propertyDetailsModal" class="fixed inset-0 bg-black bg-opacity-50 z-50 hidden flex items-center justify-center">
+        <div class="bg-white rounded-lg w-full max-w-4xl max-h-[90vh] overflow-y-auto">
+            <div class="relative">
+                <img src="https://placehold.co/1200x600" alt="Main property image showing spacious living area and modern kitchen" class="w-full h-96 object-cover">
+                <button id="closeModal" class="absolute top-4 right-4 bg-white p-2 rounded-full shadow-lg text-gray-800 hover:text-indigo-600">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="p-8">
+                <div class="flex justify-between items-start">
+                    <div>
+                        <h2 class="text-2xl font-bold text-gray-900">Luxury Penthouse</h2>
+                        <p class="text-gray-600 mt-2"><i class="fas fa-map-marker-alt text-indigo-500 mr-1"></i> 123 Skyline Blvd, New York, NY</p>
+                    </div>
+                    <div class="text-right">
+                        <div class="text-3xl font-bold text-indigo-600">$1,250,000</div>
+                        <div class="text-gray-500">Asking Price</div>
+                    </div>
+                </div>
+                
+                <div class="mt-6 grid grid-cols-2 md:grid-cols-4 gap-4 text-center">
+                    <div class="p-3 bg-gray-50 rounded-lg">
+                        <div class="text-gray-500 text-sm">Bedrooms</div>
+                        <div class="text-xl font-bold text-gray-800">4</div>
+                    </div>
+                    <div class="p-3 bg-gray-50 rounded-lg">
+                        <div class="text-gray-500 text-sm">Bathrooms</div>
+                        <div class="text-xl font-bold text-gray-800">3</div>
+                    </div>
+                    <div class="p-3 bg-gray-50 rounded-lg">
+                        <div class="text-gray-500 text-sm">Square Feet</div>
+                        <div class="text-xl font-bold text-gray-800">2,800</div>
+                    </div>
+                    <div class="p-3 bg-gray-50 rounded-lg">
+                        <div class="text-gray-500 text-sm">Year Built</div>
+                        <div class="text-xl font-bold text-gray-800">2020</div>
+                    </div>
+                </div>
+                
+                <div class="mt-8 grid grid-cols-1 md:grid-cols-2 gap-8">
+                    <div>
+                        <h3 class="text-xl font-semibold text-gray-800 mb-4">Description</h3>
+                        <p class="text-gray-600">
+                            This luxury penthouse offers breathtaking panoramic views of the Manhattan skyline. Featuring floor-to-ceiling windows, a gourmet kitchen with high-end appliances, and a spacious master suite with walk-in closets and a spa-like bathroom. The property includes access to building amenities such as a 24-hour doorman, fitness center, rooftop terrace, and private parking.
+                        </p>
+                        
+                        <h3 class="text-xl font-semibold text-gray-800 mt-6 mb-4">Amenities</h3>
+                        <div class="grid grid-cols-2 gap-2">
+                            <div class="flex items-center text-gray-600">
+                                <i class="fas fa-check-circle text-green-500 mr-2"></i> Balcony
+                            </div>
+                            <div class="flex items-center text-gray-600">
+                                <i class="fas fa-check-circle text-green-500 mr-2"></i> Gym
+                            </div>
+                            <div class="flex items-center text-gray-600">
+                                <i class="fas fa-check-circle text-green-500 mr-2"></i> Concierge
+                            </div>
+                            <div class="flex items-center text-gray-600">
+                                <i class="fas fa-check-circle text-green-500 mr-2"></i> Pool
+                            </div>
+                            <div class="flex items-center text-gray-600">
+                                <i class="fas fa-check-circle text-green-500 mr-2"></i> Parking
+                            </div>
+                            <div class="flex items-center text-gray-600">
+                                <i class="fas fa-check-circle text-green-500 mr-2"></i> Laundry
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div>
+                        <h3 class="text-xl font-semibold text-gray-800 mb-4">Property Features</h3>
+                        <div id="propertyFeatures" class="space-y-4">
+                            <!-- Features will be loaded here by JavaScript -->
+                        </div>
+                        
+                        <h3 class="text-xl font-semibold text-gray-800 mt-6 mb-4">Schedule a Tour</h3>
+                        <form>
+                            <div class="mb-4">
+                                <input type="text" placeholder="Your Name" class="w-full px-4 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                            </div>
+                            <div class="mb-4">
+                                <input type="email" placeholder="Your Email" class="w-full px-4 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                            </div>
+                            <div class="mb-4">
+                                <input type="tel" placeholder="Phone Number" class="w-full px-4 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                            </div>
+                            <div class="mb-4">
+                                <select class="w-full px-4 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                                    <option>Preferred Tour Date</option>
+                                    <option>Tomorrow</option>
+                                    <option>This Weekend</option>
+                                    <option>Next Week</option>
+                                </select>
+                            </div>
+                            <button type="submit" class="w-full bg-indigo-600 text-white py-2 rounded-md hover:bg-indigo-700 transition-colors">
+                                Request Viewing
+                            </button>
+                        </form>
+                    </div>
+                </div>
+                
+                <div class="mt-8">
+                    <h3 class="text-xl font-semibold text-gray-800 mb-4">Location</h3>
+                    <div class="flex items-center text-gray-600 mb-4">
+                        <i class="fas fa-map-marker-alt text-indigo-500 mr-2"></i> 123 Skyline Blvd, New York, NY
+                    </div>
+                    <div id="map" class="w-full h-64 bg-gray-200 rounded-lg flex items-center justify-center">
+                        <p class="text-gray-500">Interactive Map Would Appear Here</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-white pt-12 pb-6">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8 mb-8">
+                <div>
+                    <div class="flex items-center mb-4">
+                        <i class="fas fa-home text-indigo-500 text-2xl mr-2"></i>
+                        <span class="text-xl font-bold">Prime Properties</span>
+                    </div>
+                    <p class="text-gray-400 mb-4">
+                        Premium real estate services with unmatched local expertise and cutting-edge technology.
+                    </p>
+                    <div class="flex space-x-4">
+                        <a href="#" class="text-gray-400 hover:text-white"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" class="text-gray-400 hover:text-white"><i class="fab fa-twitter"></i></a>
+                        <a href="#" class="text-gray-400 hover:text-white"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="text-gray-400 hover:text-white"><i class="fab fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+                
+                <div>
+                    <h3 class="text-lg font-semibold mb-4">Quick Links</h3>
+                    <ul class="space-y-2">
+                        <li><a href="#" class="text-gray-400 hover:text-white">Home</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white">Properties</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white">Agents</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white">About Us</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white">Contact</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h3 class="text-lg font-semibold mb-4">Services</h3>
+                    <ul class="space-y-2">
+                        <li><a href="#" class="text-gray-400 hover:text-white">Buying</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white">Selling</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white">Renting</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white">Valuation</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white">Investment</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h3 class="text-lg font-semibold mb-4">Contact Us</h3>
+                    <ul class="space-y-3">
+                        <li class="flex items-start">
+                            <i class="fas fa-map-marker-alt text-indigo-500 mt-1 mr-2"></i>
+                            <span class="text-gray-400">123 Real Estate Ave, Suite 100, New York, NY 10001</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fas fa-phone-alt text-indigo-500 mt-1 mr-2"></i>
+                            <span class="text-gray-400">(555) 123-4567</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fas fa-envelope text-indigo-500 mt-1 mr-2"></i>
+                            <span class="text-gray-400">info@primeproperties.com</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="border-t border-gray-800 pt-6 text-center text-gray-400">
+                <p>&copy; 2023 Prime Properties. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Property Features Data
+        const propertyFeatures = [
+            { icon: 'fas fa-home', label: 'Property Type', value: 'Condominium' },
+            { icon: 'fas fa-building', label: 'Stories', value: '25 (Penthouse)' },
+            { icon: 'fas fa-calendar-alt', label: 'Year Built', value: '2020' },
+            { icon: 'fas fa-chart-line', label: 'Price/sqft', value: '$446' },
+            { icon: 'fas fa-car', label: 'Parking', value: '2 garage spaces' },
+            { icon: 'fas fa-fire', label: 'Heating', value: 'Central, Forced Air' },
+            { icon: 'fas fa-snowflake', label: 'Cooling', value: 'Central Air' },
+            { icon: 'fas fa-tint', label: 'Water', value: 'Public' }
+        ];
+        
+        // Initialize property features in modal
+        document.addEventListener('DOMContentLoaded', function() {
+            const featuresContainer = document.getElementById('propertyFeatures');
+            
+            propertyFeatures.forEach(feature => {
+                const featureElement = document.createElement('div');
+                featureElement.className = 'flex justify-between border-b border-gray-200 pb-2';
+                featureElement.innerHTML = `
+                    <div class="flex items-center text-gray-600">
+                        <i class="${feature.icon} text-indigo-500 mr-2 w-5"></i>
+                        <span>${feature.label}</span>
+                    </div>
+                    <div class="font-medium">${feature.value}</div>
+                `;
+                featuresContainer.appendChild(featureElement);
+            });
+            
+            // Modal functionality
+            const viewButtons = document.querySelectorAll('.view-details-btn');
+            const modal = document.getElementById('propertyDetailsModal');
+            const closeButton = document.getElementById('closeModal');
+            
+            viewButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    modal.classList.remove('hidden');
+                    document.body.style.overflow = 'hidden';
+                });
+            });
+            
+            closeButton.addEventListener('click', function() {
+                modal.classList.add('hidden');
+                document.body.style.overflow = 'auto';
+            });
+            
+            // Filter functionality
+            const filterButtons = document.querySelectorAll('.filter-btn');
+            
+            filterButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    filterButtons.forEach(btn => btn.classList.remove('active-filter', 'bg-indigo-600', 'text-white'));
+                    this.classList.add('active-filter', 'bg-indigo-600', 'text-white');
+                });
+            });
+        });
+    </script>
+</body>
+</html>
